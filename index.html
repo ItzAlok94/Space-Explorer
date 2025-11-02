@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Exploration Dashboard - NASA Data Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="rocket-loader">
+                <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/firefox/firefox-original.svg" alt="Loading" class="rocket-icon">
+            </div>
+            <h2 class="loading-text">Initializing Space Systems...</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA Logo" class="logo-img">
+                <span class="logo-text">SPACE EXPLORER</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#apod" class="nav-link" data-section="apod">Photo of the Day</a></li>
+                <li><a href="#mars" class="nav-link" data-section="mars">Mars Rovers</a></li>
+                <li><a href="#asteroids" class="nav-link" data-section="asteroids">Near Earth Objects</a></li>
+                <li><a href="#iss" class="nav-link" data-section="iss">ISS Tracker</a></li>
+                <li><a href="#launch" class="nav-link" data-section="launch">Launches</a></li>
+                <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="section hero-section active">
+        <div class="stars-background" id="starsBackground"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-title">Explore The Universe</h1>
+            <p class="hero-subtitle">Real-time data from NASA and space agencies around the world</p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="asteroidCount">0</div>
+                    <div class="stat-label">Asteroids Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="marsPhotos">0</div>
+                    <div class="stat-label">Mars Photos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="daysInSpace">0</div>
+                    <div class="stat-label">Days ISS In Orbit</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('apod')">
+                Start Exploring
+                <span class="button-arrow">→</span>
+            </button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- ASTRONOMY PICTURE OF THE DAY SECTION -->
+    <section id="apod" class="section apod-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🌌</span>
+                Astronomy Picture of the Day
+            </h2>
+            <div class="apod-container">
+                <div class="apod-loading" id="apodLoading">
+                    <div class="spinner"></div>
+                    <p>Loading today's cosmic wonder...</p>
+                </div>
+                <div class="apod-content" id="apodContent">
+                    <div class="apod-media-container">
+                        <img id="apodImage" src="" alt="APOD" class="apod-image">
+                        <iframe id="apodVideo" src="" class="apod-video" style="display:none;" allowfullscreen></iframe>
+                    </div>
+                    <div class="apod-info">
+                        <h3 class="apod-title" id="apodTitle"></h3>
+                        <p class="apod-date" id="apodDate"></p>
+                        <p class="apod-explanation" id="apodExplanation"></p>
+                        <div class="apod-controls">
+                            <button class="control-button" id="prevDayBtn">← Previous Day</button>
+                            <button class="control-button" id="nextDayBtn">Next Day →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARS ROVERS SECTION -->
+    <section id="mars" class="section mars-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🔴</span>
+                Mars Rover Photos
+            </h2>
+            <div class="rover-controls">
+                <div class="control-group">
+                    <label for="roverSelect">Select Rover:</label>
+                    <select id="roverSelect" class="custom-select">
+                        <option value="curiosity">Curiosity</option>
+                        <option value="perseverance">Perseverance</option>
+                        <option value="opportunity">Opportunity</option>
+                        <option value="spirit">Spirit</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="solInput">Sol (Mars Day):</label>
+                    <input type="number" id="solInput" class="custom-input" value="1000" min="0">
+                </div>
+                <div class="control-group">
+                    <label for="cameraSelect">Camera:</label>
+                    <select id="cameraSelect" class="custom-select">
+                        <option value="all">All Cameras</option>
+                        <option value="FHAZ">Front Hazard Avoidance</option>
+                        <option value="RHAZ">Rear Hazard Avoidance</option>
+                        <option value="MAST">Mast Camera</option>
+                        <option value="CHEMCAM">Chemistry Camera</option>
+                        <option value="NAVCAM">Navigation Camera</option>
+                    </select>
+                </div>
+                <button class="control-button primary" id="fetchMarsPhotos">
+                    🔍 Fetch Photos
+                </button>
+            </div>
+            <div class="mars-loading" id="marsLoading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Retrieving photos from Mars...</p>
+            </div>
+            <div class="mars-gallery" id="marsGallery"></div>
+        </div>
+    </section>
+
+    <!-- NEAR EARTH OBJECTS SECTION -->
+    <section id="asteroids" class="section asteroids-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">☄️</span>
+                Near Earth Objects
+            </h2>
+            <div class="neo-controls">
+                <div class="control-group">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" id="startDate" class="custom-input">
+                </div>
+                <div class="control-group">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" id="endDate" class="custom-input">
+                </div>
+                <button class="control-button primary" id="fetchNEOs">
+                    🔍 Search Asteroids
+                </button>
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="hazardous">Potentially Hazardous</button>
+                <button class="filter-btn" data-filter="large">Large (>500m)</button>
+                <button class="filter-btn" data-filter="close">Close Approach</button>
+            </div>
+            <div class="neo-loading" id="neoLoading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Scanning for asteroids...</p>
+            </div>
+            <div class="neo-stats" id="neoStats"></div>
+            <div class="neo-list" id="neoList"></div>
+        </div>
+    </section>
+
+    <!-- ISS TRACKER SECTION -->
+    <section id="iss" class="section iss-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🛰️</span>
+                International Space Station Tracker
+            </h2>
+            <div class="iss-dashboard">
+                <div class="iss-info-panel">
+                    <div class="info-card">
+                        <h3>Current Position</h3>
+                        <div class="info-item">
+                            <span class="info-label">Latitude:</span>
+                            <span class="info-value" id="issLat">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Longitude:</span>
+                            <span class="info-value" id="issLon">--</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Altitude:</span>
+                            <span class="info-value" id="issAlt">~408 km</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Velocity:</span>
+                            <span class="info-value" id="issVel">~27,600 km/h</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Current Crew</h3>
+                        <div id="issCrew" class="crew-list">
+                            <div class="spinner-small"></div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Live Status</h3>
+                        <div class="status-indicator">
+                            <div class="pulse-dot"></div>
+                            <span>Tracking Active</span>
+                        </div>
+                        <p class="status-text">Updated every 5 seconds</p>
+                    </div>
+                </div>
+                <div class="iss-map-container">
+                    <div id="issMap" class="iss-map">
+                        <div class="map-placeholder">
+                            <p>🌍 ISS Position Map</p>
+                            <p class="map-note">Latitude: <span id="mapLat">--</span></p>
+                            <p class="map-note">Longitude: <span id="mapLon">--</span></p>
+                            <div class="iss-icon">🛰️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPCOMING LAUNCHES SECTION -->
+    <section id="launch" class="section launch-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🚀</span>
+                Upcoming Space Launches
+            </h2>
+            <div class="launch-loading" id="launchLoading">
+                <div class="spinner"></div>
+                <p>Loading launch schedule...</p>
+            </div>
+            <div class="launches-grid" id="launchesGrid"></div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-icon">🎨</span>
+                Space Image Gallery
+            </h2>
+            <div class="gallery-controls">
+                <input type="text" id="searchQuery" class="custom-input" placeholder="Search NASA images (e.g., 'nebula', 'galaxy', 'apollo')">
+                <button class="control-button primary" id="searchImages">
+                    🔍 Search
+                </button>
+            </div>
+            <div class="gallery-loading" id="galleryLoading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Searching NASA archives...</p>
+            </div>
+            <div class="image-gallery" id="imageGallery"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Space Explorer</h3>
+                    <p>Exploring the cosmos through real-time NASA data and APIs</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Data Sources</h3>
+                    <ul>
+                        <li>NASA Open APIs</li>
+                        <li>ISS Location API</li>
+                        <li>Open Notify</li>
+                        <li>NASA Image Library</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://api.nasa.gov" target="_blank">NASA API</a></li>
+                        <li><a href="https://www.nasa.gov" target="_blank">NASA Official</a></li>
+                        <li><a href="https://www.spacex.com" target="_blank">SpaceX</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Space Explorer. Educational Project. Data provided by NASA.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- IMAGE MODAL -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
